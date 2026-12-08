@@ -8,6 +8,30 @@ countable additions show subscribers that "all future content included" is real.
 
 ---
 
+## Every release: App Store Connect checklist
+
+Fields that stay the same each time (only change them if something changed):
+
+| Field | Value |
+|---|---|
+| App (Apple ID) | Principia, 6761139348, bundle `com.axiom38.principia` |
+| Support URL | https://getprincipia.com |
+| Marketing URL | https://getprincipia.com |
+| Privacy Policy URL (App Information) | https://getprincipia.com/privacy |
+| Copyright | 2026 Axiom 38 LLC (change the year each January) |
+| Sign-in required | No (the app has no accounts) |
+| Export compliance | Answered automatically (`ITSAppUsesNonExemptEncryption` is false) |
+| In-App Purchases on the version page | Add none: `principia_monthly` and `principia_annual` are already approved |
+| App Privacy, Age Rating, Content Rights | Unchanged unless data collection or content changes |
+| Phased release | Off |
+| Reset ratings | No, keep existing ratings |
+
+Order: `npm run release` → wait for the "build has completed processing" email →
+TestFlight tab: paste What to Test, install on iPhone, test → Distribution tab:
+"+" new version → paste the text below → select the build → Add for Review → Submit.
+
+---
+
 ## 1.0.6
 
 ### What's New (App Store)
@@ -21,6 +45,9 @@ New: a daily practice goal and streak on the Progress tab. Answer 10 questions a
 
 Also: clearer step-by-step explanations on several existing problems, plus security and stability updates.
 
+### Promotional Text (App Store, optional, 170 characters max)
+New: 115 practice problems, a daily goal and streak, and a fresh new icon. Tiers 1 and 2 stay free; subscribe for the full path from pre-algebra to calculus.
+
 ### What to Test (TestFlight)
 - Home Screen: the new icon (a gold right triangle in a circle) appears, and launching the app shows the matching splash screen.
 - Progress tab: a "Today" card shows questions answered today out of 10 and your day streak.
@@ -31,6 +58,8 @@ Also: clearer step-by-step explanations on several existing problems, plus secur
 
 ### Review notes (App Review)
 This update adds practice content, an on-device daily goal and streak, a new app icon, and updates third-party libraries to their latest patch releases. No new permissions, accounts, or data collection. Subscription products are unchanged.
+
+To review: on first launch the app asks for a date of birth (COPPA age gate); enter any date at least 13 years ago to continue. Tiers 1 and 2 are free. Tiers 3 to 8 require the subscription, which can be tested with a Sandbox account.
 
 ---
 

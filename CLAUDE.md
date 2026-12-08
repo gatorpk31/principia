@@ -165,7 +165,7 @@ for debugging when the script itself fails.
 - Code fixes: paywall legal links, RevenueCat configured guard, new math-themed icons
 - Config fixes: website /terms + /privacy routing, RevenueCat entitlement mismatch (was "GetPrincipia Pro", now "premium"), Paid Apps Agreement activated
 - ASC metadata updated: EULA, Privacy Policy URL, description links
-- RevenueCat secret key: `sk_BZzyTfKikVovUSIeRuzSGjosIykWR`
+- RevenueCat secret key: never store it in this repo (the repo is public). Keep it only in the RevenueCat dashboard or a password manager. The app does not use it.
 - Node path on this machine: /opt/homebrew/bin/node
 
 ## Important Notes
