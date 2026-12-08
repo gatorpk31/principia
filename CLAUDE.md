@@ -73,12 +73,19 @@ Note: `eas.json` sets `cli.appVersionSource: "remote"`, so EAS builds ignore the
 `ios.buildNumber` in app.config.js and assign build numbers from EAS servers. This does
 not affect local Xcode CLI archives, which use app.config.js values.
 
-## Current Status (as of October 20, 2026)
-- **v1.0.4 (build 5) approved by App Review** and ready for release. Contains: Tier 3
-  problem pack (+42 questions), Mixed Review (spaced repetition), iOS-only cleanup of
-  the Terms and Privacy Policy, and the Xcode version/signing sync plugin.
-- Releases now run through `npm run release` (see "Releasing" below).
-- Next content drop: Tier 4 problem pack (see "Content Cadence").
+## Current Status (as of December 8, 2026)
+- **v1.0.4 (build 5) is live in the App Store.** Contains: Tier 3 problem pack
+  (+42 questions), Mixed Review (spaced repetition), iOS-only cleanup of the Terms
+  and Privacy Policy, and the Xcode version/signing sync plugin.
+- **v1.0.5 was never released.** Its Tier 4 pack and daily goal/streak roll into 1.0.6.
+- **Next release: v1.0.6 (build 7)**, ready to ship with `npm run release`. Contains
+  everything since 1.0.4: Tier 4 pack (+40), Tiers 1-2 pack (+75), daily goal and
+  streak on the Progress tab, Expo 55.0.32 / React Native 0.83.10 patch updates.
+- After 1.0.6 is live: add the daily goal and streak to getprincipia.com.
+- Next content drop: Tier 5 problem pack (see "Content Cadence").
+
+### Earlier (as of October 20, 2026)
+- v1.0.4 (build 5) approved by App Review and released.
 
 ### Earlier (as of August 15, 2026)
 - Build 4 (v1.0.3) successfully archived from Xcode CLI and uploaded to App Store Connect / TestFlight
@@ -178,14 +185,14 @@ Shipped:
 - **Oct 2026 (v1.0.4)** — Tier 3 pack: +42 questions (36 to 78, now 6-7 per
   concept). Also fixed an `answerIndex` skew that let students guess "B or C",
   and rewrote four explanations that showed arithmetic without reasoning.
-- **Dec 2026 (v1.0.6)** — Tiers 1-2 (free tier) pack: +75 questions (75 to 150, now 6
-  per concept). Rewrote nine arithmetic-only explanations in the free tier. Pack
-  source: `scripts/packs/tier1_2_dec2026.py`.
-- **Oct 2026 (v1.0.5)** — Tier 4 pack: +40 geometry questions (33 to 73). Also
+- **Oct 2026 (built as v1.0.5, ships in v1.0.6)** — Tier 4 pack: +40 geometry questions (33 to 73). Also
   rewrote four arithmetic-only explanations, and aligned the `answer` field with
   the selected choice in 8 questions across Tiers 1, 2, 4, and 7. Grading uses
   `answerIndex`, so no student was mis-scored; the `answer` field is not read by
   the UI, but the data now satisfies `choices[answerIndex] === answer` everywhere.
+- **Dec 2026 (v1.0.6)** — Tiers 1-2 (free tier) pack: +75 questions (75 to 150, now 6
+  per concept). Rewrote nine arithmetic-only explanations in the free tier. Pack
+  source: `scripts/packs/tier1_2_dec2026.py`.
 
 Next up, in priority order: **Tier 5**, then Tiers 6, 7, 8 (one per month). Tiers 5
 and 6 also carry seven existing explanations that show arithmetic without reasoning
