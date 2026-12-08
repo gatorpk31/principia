@@ -80,7 +80,8 @@ not affect local Xcode CLI archives, which use app.config.js values.
 - **v1.0.5 was never released.** Its Tier 4 pack and daily goal/streak roll into 1.0.6.
 - **Next release: v1.0.6 (build 7)**, ready to ship with `npm run release`. Contains
   everything since 1.0.4: Tier 4 pack (+40), Tiers 1-2 pack (+75), daily goal and
-  streak on the Progress tab, Expo 55.0.32 / React Native 0.83.10 patch updates.
+  streak on the Progress tab, a new app icon, Expo 55.0.32 / React Native 0.83.10
+  patch updates.
 - After 1.0.6 is live: add the daily goal and streak to getprincipia.com.
 - Next content drop: Tier 5 problem pack (see "Content Cadence").
 
@@ -115,6 +116,17 @@ this script over handing him a sequence of manual commands.
 
 The manual steps below are what the script automates, kept for reference and
 for debugging when the script itself fails.
+
+## App Icon & Splash
+- Design (Dec 2026, v1.0.6): a right triangle inscribed in a circle (Thales'
+  theorem), gold `#c9a96e` lines, ivory `#ece6da` vertices, muted gold ring
+  `#7d6a48` on the app background `#0e0d0c`. Flat; no glow or gradient.
+- Sources: `assets/brand/icon.svg` and `assets/brand/splash.svg`. The PNGs Expo
+  uses are `assets/images/icon.png` (1024×1024, RGB with no alpha, as App Store
+  requires) and `assets/images/splash.png` (same mark at 36% scale).
+- `npm run release` runs `expo prebuild --clean`, which copies both into the
+  Xcode asset catalog. The landing site (getprincipia.com) uses the same mark
+  for its favicon and Apple touch icon.
 
 ## Archive & Signing (local Xcode/CLI)
 - The `ios/` folder was generated via `npx expo prebuild` — do not regenerate without re-injecting the RevenueCat key from `.env.local`
