@@ -7,7 +7,7 @@
 module.exports = {
   name: "Principia",
   slug: "principia",
-  version: "1.0.5",
+  version: "1.0.6",
   platforms: ["ios"],
   orientation: "portrait",
   icon: "./assets/images/icon.png",
@@ -21,7 +21,7 @@ module.exports = {
   newArchEnabled: false,
   ios: {
     bundleIdentifier: "com.axiom38.principia",
-    buildNumber: "6",
+    buildNumber: "7",
     supportsTablet: true,
     usesAppleSignIn: false,
     infoPlist: {

@@ -8,6 +8,21 @@ countable additions show subscribers that "all future content included" is real.
 
 ---
 
+## 1.0.6
+
+### What's New (App Store)
+75 new practice problems in the free tiers. Fractions, decimals, ratios, percents, negative numbers, order of operations, factors, equations, inequalities, area, the coordinate plane, unit rates, scale drawings, simple interest, and absolute value now have twice the practice — free for everyone. Clearer step-by-step explanations on several existing problems, plus security and stability updates.
+
+### What to Test (TestFlight)
+- Tiers 1 and 2: open a few concepts and check the Practice tab has 6 questions.
+- Answer some new questions, then confirm they appear in Mixed Review and count toward the Today goal.
+- General smoke test: this build updates React Native and Expo to their latest patch releases, so open the paywall, a visualization, and the Progress tab to confirm nothing regressed.
+
+### Review notes (App Review)
+This update adds free practice content and updates third-party libraries to their latest patch releases. No new permissions, accounts, or data collection. Subscription products are unchanged.
+
+---
+
 ## 1.0.5
 
 ### What's New (App Store)

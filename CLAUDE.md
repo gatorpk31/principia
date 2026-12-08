@@ -161,14 +161,14 @@ renewable resource: concepts are learned once, but problems feed Mixed Review
 (`services/review.ts`) indefinitely, and every new question deepens the review
 pool automatically with no code change.
 
-Current state: **361 questions across 93 concepts** in 8 tiers.
+Current state: **436 questions across 93 concepts** in 8 tiers.
 
 | Tier | Concepts | Questions |
 |------|----------|-----------|
-| 1 | 13 | 39 |
-| 2 | 12 | 36 |
+| 1 | 13 | **78** |
+| 2 | 12 | **72** |
 | 3 | 12 | 78 |
-| 4 | 11 | **73** |
+| 4 | 11 | 73 |
 | 5 | 11 | 33 |
 | 6 | 11 | 33 |
 | 7 | 12 | 36 |
@@ -178,21 +178,38 @@ Shipped:
 - **Oct 2026 (v1.0.4)** — Tier 3 pack: +42 questions (36 to 78, now 6-7 per
   concept). Also fixed an `answerIndex` skew that let students guess "B or C",
   and rewrote four explanations that showed arithmetic without reasoning.
+- **Dec 2026 (v1.0.6)** — Tiers 1-2 (free tier) pack: +75 questions (75 to 150, now 6
+  per concept). Rewrote nine arithmetic-only explanations in the free tier. Pack
+  source: `scripts/packs/tier1_2_dec2026.py`.
 - **Oct 2026 (v1.0.5)** — Tier 4 pack: +40 geometry questions (33 to 73). Also
   rewrote four arithmetic-only explanations, and aligned the `answer` field with
   the selected choice in 8 questions across Tiers 1, 2, 4, and 7. Grading uses
   `answerIndex`, so no student was mis-scored; the `answer` field is not read by
   the UI, but the data now satisfies `choices[answerIndex] === answer` everywhere.
 
-Next up, in priority order: **Tier 1-2** (free tier, where new
-users form their first impression), then Tiers 5-8. Target 6-7 questions per
-concept throughout.
+Next up, in priority order: **Tier 5**, then Tiers 6, 7, 8 (one per month). Tiers 5
+and 6 also carry seven existing explanations that show arithmetic without reasoning
+(t5-quadratic-functions[1], t5-arithmetic-geometric-series[2], t6-unit-circle[1,2],
+t6-trig-functions[0], t6-vectors-2d[0,2]) — rewrite them in the same pack.
+
+How to author a pack: copy `scripts/packs/tier1_2_dec2026.py`. Build questions with
+`Q(...)`, which derives `answerIndex` from the answer's position so it cannot be
+wrong, list re-derived answers in `CHECKS`, and run with `--verify` before injecting.
+`scripts/packlib.py` holds the shared verifier and injector.
 
 When authoring a pack, verify before committing: evaluate the tier file as real
 objects (strip the TS header and `require` it) rather than pattern-matching the
 source, confirm every `answerIndex` points at its stated `answer`, re-derive
 numeric answers independently from the arithmetic, and spread `answerIndex`
 across all four positions. A wrong `answerIndex` actively teaches wrong math.
+
+## Planned Engineering
+- **Expo SDK upgrade (from 55).** As of Dec 2026 the app is on SDK 55's latest patch
+  (expo 55.0.32, React Native 0.83.10). `npm audit` still reports 22 advisories, almost
+  all in build tooling; the ones that ship in the app (query-string /
+  decode-uri-component via expo-router) need a newer SDK. Plan it as its own release
+  with a full TestFlight pass — do not fold it into a content drop. Ignore `npm audit
+  fix --force`: it proposes downgrading expo to 52.
 
 ## Known Trade-offs
 - Visualizations were converted from gesture-driven to auto-cycling presets this release to eliminate a gesture-related crash surface, with an error boundary added around them for stability. Restoring interactivity is planned future work, to be re-introduced behind the error boundary once the underlying crash cause is fixed.
